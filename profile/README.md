@@ -27,3 +27,9 @@ ePDG stack on each ePDG host.
 | [EasyCore-gOpen5GS](https://github.com/Easy5GCore/EasyCore-gOpen5GS) | The packet core EasyOpen5GS builds: Globex5GS (an Open5GS 2.8 fork) plus the fixes VoLTE, VoNR and VoWiFi handovers need. `main` = Globex + our fixes, `globex-main` = Globex untouched. |
 | [EasyCore-ePDG](https://github.com/Easy5GCore/EasyCore-ePDG) | The ePDG for Wi-Fi calling, and the stack that runs it (the ePDG and its 3GPP AAA). VectorCore ePDG plus our S2b and handover fixes. `main` = upstream + our fixes, `vectorcore-main` = upstream untouched. |
 | [EasyCore-HA](https://github.com/Easy5GCore/EasyCore-HA) | The shared high-availability module: the Go library every app links in for its active/standby pair, and the controller binary of the ePDG pair (roles, floating addresses, health, file and image sync, signed switchover). |
+
+Untouched mirrors of the pinned upstream sources the builds fetch, so every
+node builds from this org: [freeDiameter](https://github.com/Easy5GCore/freeDiameter)
+and [prometheus-client-c](https://github.com/Easy5GCore/prometheus-client-c)
+(the core), and [pyhss](https://github.com/Easy5GCore/pyhss) (EasyIMS). Each
+pinned commit is tagged `easycore-pin-<commit>`.
