@@ -27,18 +27,27 @@ and configures the whole cluster by API, following the deployment workflows: say
 mode" and it asks only for what it cannot discover (hypervisor access, the service subnets, a /24 per product
 recommended), shows the plan, deploys EasyManager first, then the cluster, and hands it to EasyManager.
 
-## The shared module and the network functions
+## Shared modules and network functions
 
-What the apps are built from. EasyCore-HA is the high-availability module
-every app links in. The two forks are upstream projects with our fixes
-applied, built from source: the core by EasyOpen5GS on each core host, the
-ePDG stack on each ePDG host.
+What the apps are built from. The shared modules are Go modules the apps
+link in. The network functions are built from source on the hosts that run
+them, at a tag or commit each app pins. EasyCore-MMTel is both: EasyIMS
+links its packages, and each IMS host builds its daemon.
+
+### Shared modules
 
 | Repository | What it is |
 | --- | --- |
-| [EasyCore-gOpen5GS](https://github.com/Easy5GCore/EasyCore-gOpen5GS) | The packet core EasyOpen5GS builds: Globex5GS (an Open5GS 2.8 fork) plus the fixes VoLTE, VoNR and VoWiFi handovers need. `main` = Globex + our fixes, `globex-main` = Globex untouched. |
-| [EasyCore-ePDG](https://github.com/Easy5GCore/EasyCore-ePDG) | The ePDG for Wi-Fi calling, and the stack that runs it (the ePDG and its 3GPP AAA). VectorCore ePDG plus our S2b and handover fixes. `main` = upstream + our fixes, `vectorcore-main` = upstream untouched. |
 | [EasyCore-HA](https://github.com/Easy5GCore/EasyCore-HA) | The shared high-availability module: the Go library every app (EasyManager included) links in for its active/standby pair, the owner-claim protocol EasyManager uses, and the controller binary of the ePDG pair (roles, floating addresses, health, file and image sync, signed switchover). |
+| [EasyCore-MMTel](https://github.com/Easy5GCore/EasyCore-MMTel) | The MMTel packages EasyIMS links in: the XCAP and simservs document model, the call-decision engine, the services store and the operator's view of a subscriber's services. |
+
+### Network functions
+
+| Repository | What it is |
+| --- | --- |
+| [EasyCore-gOpen5GS](https://github.com/Easy5GCore/EasyCore-gOpen5GS) | The packet core EasyOpen5GS builds on each core host: Globex5GS (an Open5GS 2.8 fork) plus the fixes VoLTE, VoNR and VoWiFi handovers need. `main` = Globex + our fixes, `globex-main` = Globex untouched. |
+| [EasyCore-ePDG](https://github.com/Easy5GCore/EasyCore-ePDG) | The ePDG for Wi-Fi calling, and the stack that runs it on each ePDG host (the ePDG and its 3GPP AAA). VectorCore ePDG plus our S2b and handover fixes. `main` = upstream + our fixes, `vectorcore-main` = upstream untouched. |
+| [EasyCore-MMTel](https://github.com/Easy5GCore/EasyCore-MMTel) | The MMTel supplementary services server each IMS host builds (`easyims-mmtel`): Ut (XCAP) for phones (call forwarding, barring, identity restriction, call waiting), the call decisions of the telephony application server, voicemail notifications and the conference focus. EasyManager can upgrade or roll it back on its own. |
 
 Untouched mirrors of the pinned upstream sources the builds fetch, so every
 node builds from this org: [freeDiameter](https://github.com/Easy5GCore/freeDiameter)
